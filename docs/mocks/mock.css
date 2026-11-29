@@ -3,6 +3,14 @@
    和紙の白ベース / wheat 差し色 / 焦茶の広間隔点線
    ============================================================ */
 
+@font-face {
+  font-family: 'Mamelon 5 Hi';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../public/fonts/mamelon-5-hi.woff2') format('woff2');
+}
+
 :root {
   /* 紙 */
   --washi:      #faf8f2;  /* 和紙の白。ページ全体の地 */
@@ -22,11 +30,12 @@
   --sumi-10:    rgba(61, 43, 31, .10);
 
   /* 組版
-     見出し専用の --display は WDXL Lubrifont JP N。ウェイトは 400 のみで、
+     見出し専用の --display は Mamelon 5 Hi（マメロン）。ウェイトは 400 のみで、
      700/800 を指定すると偽ボールドが合成されて字面が崩れる。
-     本番では astro.config.mjs の fonts でビルド時に取得し自サイトから配信する。
-     モックは素の HTML なので Google Fonts から読んでいる */
-  --display: "WDXL Lubrifont JP N", "Hiragino Sans", sans-serif;
+     本番では public/fonts/ の woff2 を自サイトから配信する。
+     モックは素の HTML なので、同じ woff2 を相対パスで直接読んでいる
+     （Zen Kaku Gothic New は Google Fonts から） */
+  --display: "Mamelon 5 Hi", "Hiragino Sans", sans-serif;
   --gothic:  "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 
   --sheet: 1180px;
@@ -554,6 +563,10 @@ a:focus-visible, button:focus-visible {
   margin-left: .8em;
 }
 .pagehead .display { font-size: clamp(1.9rem, 4.6vw, 3.3rem); }
+
+/* 見出しだけでリードを置かない扉。見出しから本文までの間隔を、リードありの約半分に詰める */
+.pagehead--title-only { padding-bottom: clamp(16px, 2.5vw, 30px); }
+.pagehead--title-only + .section { padding-top: clamp(36px, 5.4vw, 74px); }
 
 /* パンくず */
 .crumb {

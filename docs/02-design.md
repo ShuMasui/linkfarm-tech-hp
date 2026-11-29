@@ -52,12 +52,12 @@ wheat が担えるのは**面と線だけ**である。押せるものは原則�
 
 | 役割 | 書体 | ウェイト | CSS変数 |
 |---|---|---|---|
-| 見出し・大きい数字 | **WDXL Lubrifont JP N** | **400のみ** | `--display` |
+| 見出し・大きい数字 | **Mamelon 5 Hi**（マメロン） | **400のみ** | `--display` |
 | 本文・UI・小さいラベル | **Zen Kaku Gothic New** | 400 / 500 / 700 | `--gothic` |
 
 ### ウェイトは400しかない
 
-**WDXL Lubrifont JP N は 400 の一種類しか存在しない。** `--display` を使う要素に 700 や 800 を指定すると、ブラウザが偽ボールドを合成して字面が崩れる。
+**Mamelon 5 Hi は 400 の一種類しか存在しない。** マメロンは太さごとに別のファミリー（3 Hi / 3.5 Hi / 4 Hi / 5 Hi）になっていて、見出しに使うのはいちばん太い 5 Hi。`--display` を使う要素に 700 や 800 を指定すると、ブラウザが偽ボールドを合成して字面が崩れる。
 
 この書体はもともと太さのある表示用の顔なので、400 のままで見出しとして十分な強さがある。**`--display` を使う新しいクラスを足すときは、必ず `font-weight: 400` を明示すること**（`<b>` や `<strong>` を内側に置く場合も同じ）。
 
@@ -65,7 +65,7 @@ wheat が担えるのは**面と線だけ**である。押せるものは原則�
 
 大きい字は `--display`、小さい字は `--gothic`。境目は次の通り。
 
-| `--display`（WDXL） | `--gothic`（Zen Kaku） |
+| `--display`（Mamelon） | `--gothic`（Zen Kaku） |
 |---|---|
 | `h1`〜`h4`（`.display` `.h2` `.h3` を含む） | `.hashira__no` `.hashira__ja`（柱） |
 | `.stat__num` `.stat__fig` `.stat__sub b`（統計の数字） | `.pagehead__no`（§ の丁付け） |
@@ -73,17 +73,20 @@ wheat が担えるのは**面と線だけ**である。押せるものは原則�
 | `.toc__ja`（目次の項目名） | `.post__date` `.tl__when` |
 | | `.voice__q` `.biz-group__ja` `.cyc__kind` |
 
-`.voice__q`（引用）を本文側に置いているのは、WDXL が表示用の顔で長めの文章の連続には向かないため。
+`.voice__q`（引用）を本文側に置いているのは、Mamelon 5 Hi が表示用の顔で長めの文章の連続には向かないため。
 
 ### 配信方法
 
-**フォントはリポジトリに取り込んである。** `public/fonts/` の woff2（486ファイル）を `/fonts/` から配信し、`@font-face` は `src/styles/fonts.css`（`global.css` から `@import`）に置いてある。実行時にもビルド時にも Google へ取りに行かない。
+**フォントはリポジトリに取り込んである。** `public/fonts/` の woff2（364ファイル）を `/fonts/` から配信する。実行時にもビルド時にも外へ取りに行かない。
+
+- 本文の Zen Kaku Gothic New：363ファイル。`@font-face` は `src/styles/fonts.css`（自動生成、`global.css` から `@import`）
+- 見出しの Mamelon 5 Hi：`mamelon-5-hi.woff2` の1ファイル（約2.2MB、手元の OTF を woff2 に変換したもの）。Google Fonts には無く、`unicode-range` での分割もしていない。`@font-face` は手書きの `src/styles/fonts-local.css`
 
 `fonts.css` は外部CSSにまとまるため、**サイト全体で1回だけダウンロードされてキャッシュされる**（brotli後25.7KB）。各ページのHTMLは3.3KBに収まる。
 
-取り込み直すには `make fonts`。詳細と、Astro の Fonts API を使わない理由は [04-web.md](./04-web.md)。
+Zen Kaku を取り込み直すには `make fonts`（Mamelon のファイルと `fonts-local.css` には触らない）。詳細と、Astro の Fonts API を使わない理由は [04-web.md](./04-web.md)。
 
-モック（`docs/mocks/`）は素の HTML なので Google Fonts から読んでいる。デザインの確認用であり、配信方針は本番側にのみ適用される。
+モック（`docs/mocks/`）は素の HTML なので、Zen Kaku は Google Fonts から、Mamelon 5 Hi は `public/fonts/` の woff2 を相対パスで直接読んでいる。デザインの確認用であり、配信方針は本番側にのみ適用される。
 
 ### 組版規則
 

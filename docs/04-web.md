@@ -48,7 +48,7 @@ CDN からは一切読み込まない（すべて npm + ビルド時コンパイ
   --color-wheat:   #f5deb3;
   --color-sumi:    #3d2b1f;
   --color-sumi-50: rgba(61, 43, 31, .50);
-  --font-display:  "WDXL Lubrifont JP N", ...;
+  --font-display:  "Mamelon 5 Hi", ...;
   --sheet: 1180px;
 }
 ```
@@ -197,17 +197,17 @@ sharp('src/assets/hero/NEW.jpg')
 
 ### フォント
 
-**Google Fonts からダウンロードして、リポジトリに取り込んである。** 実行時はもちろん、ビルド時にも外部へ取りに行かない。
+**リポジトリに取り込んである。** 本文の Zen Kaku Gothic New は Google Fonts からダウンロードしたもの、見出しの Mamelon 5 Hi は Google Fonts に無いので手元の OTF を woff2 に変換した単体ファイル。実行時はもちろん、ビルド時にも外部へ取りに行かない。
 
 | | |
 |---|---|
-| 実体 | `public/fonts/*.woff2`（486ファイル / 6.5MB）→ `/fonts/` で配信 |
-| `@font-face` | `src/styles/fonts.css`（自動生成・手で編集しない） |
-| 取り込み直し | `make fonts`（`scripts/fetch-fonts.mjs`） |
+| 実体 | `public/fonts/*.woff2`（364ファイル / 約7MB）→ `/fonts/` で配信 |
+| `@font-face` | Zen Kaku は `src/styles/fonts.css`（自動生成・手で編集しない）、Mamelon 5 Hi は `src/styles/fonts-local.css`（手書き） |
+| 取り込み直し | `make fonts`（`scripts/fetch-fonts.mjs`）。対象は Zen Kaku のみで、Mamelon のファイルは消さない |
 
 | 書体 | 用途 | ウェイト |
 |---|---|---|
-| WDXL Lubrifont JP N | 見出し（`--display`） | 400のみ |
+| Mamelon 5 Hi | 見出し（`--display`） | 400のみ |
 | Zen Kaku Gothic New | 本文・UI（`--gothic`） | 400 / 500 / 700 |
 
 #### なぜ Astro の Fonts API を使わないか

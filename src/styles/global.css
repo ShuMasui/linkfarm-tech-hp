@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
+@import "./fonts-local.css";
 
 /* ============================================================
    LinkFarm Tech. — 団体サイト デザイントークン
@@ -31,10 +32,10 @@
 
   /* 組版。実体は public/fonts/ の woff2（src/styles/fonts.css で定義）
 
-     見出し専用の --font-display は WDXL Lubrifont JP N。ウェイトは 400 のみで、
+     見出し専用の --font-display は Mamelon 5 Hi（マメロン）。ウェイトは 400 のみで、
      このフォントを使う要素に 700/800 を指定してはいけない
      （ブラウザが偽ボールドを合成して字面が崩れる）*/
-  --font-display: "WDXL Lubrifont JP N", "Hiragino Sans", sans-serif;
+  --font-display: "Mamelon 5 Hi", "Hiragino Sans", sans-serif;
   --font-body:    "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 
   /* 紙面の寸法 */
@@ -480,6 +481,11 @@ body::before {
   margin-left: .8em;
 }
 .pagehead .display { font-size: clamp(1.9rem, 4.6vw, 3.3rem); }
+
+/* 見出しだけでリードを置かない扉。見出しから本文までの間隔を、リードありの約半分に詰める。
+   間隔は「扉の下の余白 + 次の節の上の余白」の合計なので、両方を同じ比率で縮める */
+.pagehead--title-only { padding-bottom: clamp(16px, 2.5vw, 30px); }
+.pagehead--title-only + .section { padding-top: clamp(36px, 5.4vw, 74px); }
 
 /* 事業の扉。サイトの節（§）ではなく事業の番号なので、
    事業一覧と同じ wheat のチップで出す */

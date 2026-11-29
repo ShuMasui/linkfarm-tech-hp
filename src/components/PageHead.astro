@@ -17,9 +17,11 @@ interface Props {
   chip?: string;
 }
 const { no, en, crumb, parent, chip } = Astro.props;
+// リードを置かず見出しだけの扉は、見出しと本文の間隔を詰める（global.css の .pagehead--title-only）
+const titleOnly = !Astro.slots.has('default');
 ---
 
-<section class="pagehead">
+<section class:list={['pagehead', { 'pagehead--title-only': titleOnly }]}>
   <div class="sheet">
     <nav class="crumb" aria-label="パンくず">
       <a href="/">LinkFarm Tech.</a>
