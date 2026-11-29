@@ -482,6 +482,10 @@ body::before {
 }
 .pagehead .display { font-size: clamp(1.9rem, 4.6vw, 3.3rem); }
 
+/* 見出しだけでリードを置かない扉。見出しから本文までの間隔を、リードありの約半分に詰める。
+   間隔は「扉の下の余白 + 次の節の上の余白」の合計なので、両方を同じ比率で縮める */
+.pagehead--title-only { padding-bottom: clamp(16px, 2.5vw, 30px); }
+.pagehead--title-only + .section { padding-top: clamp(36px, 5.4vw, 74px); }
 
 /* 事業の扉。サイトの節（§）ではなく事業の番号なので、
    事業一覧と同じ wheat のチップで出す */

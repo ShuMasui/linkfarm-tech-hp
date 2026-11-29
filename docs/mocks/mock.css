@@ -564,6 +564,9 @@ a:focus-visible, button:focus-visible {
 }
 .pagehead .display { font-size: clamp(1.9rem, 4.6vw, 3.3rem); }
 
+/* 見出しだけでリードを置かない扉。見出しから本文までの間隔を、リードありの約半分に詰める */
+.pagehead--title-only { padding-bottom: clamp(16px, 2.5vw, 30px); }
+.pagehead--title-only + .section { padding-top: clamp(36px, 5.4vw, 74px); }
 
 /* パンくず */
 .crumb {
