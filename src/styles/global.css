@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
+@import "./fonts-local.css";
 
 /* ============================================================
    LinkFarm Tech. — 団体サイト デザイントークン
@@ -31,10 +32,10 @@
 
   /* 組版。実体は public/fonts/ の woff2（src/styles/fonts.css で定義）
 
-     見出し専用の --font-display は WDXL Lubrifont JP N。ウェイトは 400 のみで、
+     見出し専用の --font-display は Mamelon 5 Hi（マメロン）。ウェイトは 400 のみで、
      このフォントを使う要素に 700/800 を指定してはいけない
      （ブラウザが偽ボールドを合成して字面が崩れる）*/
-  --font-display: "WDXL Lubrifont JP N", "Hiragino Sans", sans-serif;
+  --font-display: "Mamelon 5 Hi", "Hiragino Sans", sans-serif;
   --font-body:    "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 
   /* 紙面の寸法 */
@@ -480,6 +481,7 @@ body::before {
   margin-left: .8em;
 }
 .pagehead .display { font-size: clamp(1.9rem, 4.6vw, 3.3rem); }
+
 
 /* 事業の扉。サイトの節（§）ではなく事業の番号なので、
    事業一覧と同じ wheat のチップで出す */

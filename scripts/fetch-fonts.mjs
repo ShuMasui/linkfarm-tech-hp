@@ -14,13 +14,15 @@
  *
  * 実行:  make fonts
  * フォントを差し替えたいときは FAMILIES を書き換えて再実行する。
+ *
+ * Google Fonts に無い書体（Mamelon 5 Hi）は対象外。public/fonts/mamelon-5-hi.woff2 と
+ * src/styles/fonts-local.css に手で置いてあるので、ここでは消さない・上書きしない。
  */
 
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, writeFile, rm, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const FAMILIES = [
-  { slug: 'wdxl',    css: 'WDXL+Lubrifont+JP+N',              name: 'WDXL Lubrifont JP N' },
   { slug: 'zenkaku', css: 'Zen+Kaku+Gothic+New:wght@400;500;700', name: 'Zen Kaku Gothic New' },
 ];
 
@@ -74,8 +76,12 @@ function parseFaces(css) {
 }
 
 async function main() {
-  await rm(FONT_DIR, { recursive: true, force: true });
   await mkdir(FONT_DIR, { recursive: true });
+  // 自分が書いたファイル（<slug>-<太さ>-<連番>.woff2）だけを消す。手で置いた woff2 は残す
+  const mine = new RegExp(`^(${FAMILIES.map((f) => f.slug).join('|')})-\\d+-\\d+\\.woff2$`);
+  for (const f of await readdir(FONT_DIR)) {
+    if (mine.test(f)) await rm(join(FONT_DIR, f));
+  }
 
   const chunks = [];
   let total = 0;

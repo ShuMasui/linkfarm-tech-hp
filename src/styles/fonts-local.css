@@ -1,0 +1,14 @@
+/* 手書き。scripts/fetch-fonts.mjs の出力（fonts.css）には含めない。
+ *
+ * Mamelon（マメロン）5 Hi は Google Fonts に無いため、手元の OTF から
+ * woff2 に変換して public/fonts/ に置いた単体ファイルを読む。
+ * 5 Hi は太さが 1 種類だけの静的フォントで、見出し専用の --font-display に使う。
+ * font-weight は 400 の一つしか宣言しない（700/800 を指定すると偽ボールドになる）。
+ */
+@font-face {
+  font-family: 'Mamelon 5 Hi';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/mamelon-5-hi.woff2') format('woff2');
+}
