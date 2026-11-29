@@ -786,6 +786,92 @@ body::before {
 .prose table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .prose :is(th, td) { border-bottom: 1px solid var(--color-sumi-18); padding: .8em .6em; text-align: left; }
 
+/* 本文の Before/After（src/components/BeforeAfter.astro）
+   スクリプトが動くまでは2枚を縦に並べる。動くと data-ready が付き、
+   同じ枠に重ねて、境目（--pos）より右を After にする。
+   写真には文字を載せない。Before / After のラベルは枠の外（figcaption）。
+   .prose img（0,1,1）に負けないよう、画像のルールは2クラスで書く
+   （docs/02-design.md §10） */
+.beforeafter { margin: 0; }
+.beforeafter__stage { display: grid; gap: 1.2rem; }
+.beforeafter .beforeafter__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.beforeafter__line,
+.beforeafter__knob,
+.beforeafter__range,
+.beforeafter__hint { display: none; }
+.beforeafter__captions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .8rem;
+  font-size: .8rem;
+  line-height: 1.7;
+  color: var(--color-sumi-70);
+}
+.beforeafter__captions b {
+  display: block;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--color-sumi);
+}
+.beforeafter__captions > :last-child { text-align: right; }
+.beforeafter__hint { margin: .4rem 0 0; font-size: .75rem; color: var(--color-sumi-70); }
+
+.beforeafter[data-ready] .beforeafter__stage {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+.beforeafter[data-ready] .beforeafter__photo { position: absolute; inset: 0; }
+.beforeafter[data-ready] .beforeafter__photo--after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.beforeafter[data-ready] .beforeafter__line {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-washi);
+  box-shadow: 0 0 0 1px var(--color-sumi-35);
+  pointer-events: none;
+}
+.beforeafter[data-ready] .beforeafter__knob {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: var(--pos, 50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-sumi-35);
+  background: var(--color-washi);
+  color: var(--color-sumi);
+  font-size: .7rem;
+  letter-spacing: -.15em;
+  pointer-events: none;
+}
+.beforeafter[data-ready] .beforeafter__range {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.beforeafter[data-ready] .beforeafter__stage:has(.beforeafter__range:focus-visible) {
+  outline: 2px solid var(--color-sumi);
+  outline-offset: 2px;
+}
+.beforeafter[data-ready] .beforeafter__hint { display: block; }
+
 /* タグ */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
