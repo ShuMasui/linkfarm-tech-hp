@@ -1,0 +1,54 @@
+---
+// 記事本文（MDX）に置く、同じ農地の「前」と「後」を見比べる部品。
+// 2枚は同じ縦横比の写真を渡す（枠の比率は before から取る）。
+// 写真には文字を載せない（docs/02-design.md §6）。ラベルは枠の外の figcaption に置く。
+// スクリプトが動かないあいだは、2枚を縦に並べたまま表示する。
+// 見た目は global.css の .beforeafter に任せる。
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  beforeAlt: string;
+  afterAlt: string;
+  beforeCaption: string;
+  afterCaption: string;
+}
+const { before, after, beforeAlt, afterAlt, beforeCaption, afterCaption } = Astro.props;
+
+const WIDTHS = [640, 960, 1280, 1500];
+const SIZES = '(min-width: 48rem) 44rem, 100vw';
+---
+
+<figure class="beforeafter" data-beforeafter style={`--ratio: ${before.width} / ${before.height}`}>
+  <div class="beforeafter__stage">
+    <div class="beforeafter__photo">
+      <Image class="beforeafter__img" src={before} alt={beforeAlt} widths={WIDTHS} sizes={SIZES} />
+    </div>
+    <div class="beforeafter__photo beforeafter__photo--after">
+      <Image class="beforeafter__img" src={after} alt={afterAlt} widths={WIDTHS} sizes={SIZES} />
+    </div>
+    <span class="beforeafter__line" aria-hidden="true"></span>
+    <span class="beforeafter__knob" aria-hidden="true">◀ ▶</span>
+    <input
+      class="beforeafter__range"
+      type="range"
+      min="0"
+      max="100"
+      step="0.1"
+      value="50"
+      aria-label="Before と After の境目の位置"
+    />
+  </div>
+  <figcaption class="beforeafter__captions">
+    <span><b>Before</b>{beforeCaption}</span>
+    <span><b>After</b>{afterCaption}</span>
+  </figcaption>
+  <p class="beforeafter__hint">左右にドラッグして見比べられます</p>
+</figure>
+
+<script>
+  import { initBeforeAfter } from '../scripts/beforeAfter';
+  initBeforeAfter();
+</script>
